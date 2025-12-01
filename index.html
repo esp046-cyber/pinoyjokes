@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinoy Jokes - Tawa Muna!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover {
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #764ba2;
+        }
+
+        .joke-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .joke-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-label {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .joke-text {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-next:active {
+            transform: translateY(0);
+        }
+
+        .joke-counter {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .joke-text {
+                font-size: 1.1em;
+            }
+
+            button {
+                min-width: 100%;
+            }
+
+            .categories {
+                gap: 8px;
+            }
+
+            .category-btn {
+                padding: 8px 15px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="emoji">😂</div>
+            <h1>Pinoy Jokes</h1>
+            <p>Para sa good vibes lang!</p>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" onclick="setCategory('all')">Lahat 🎭</button>
+            <button class="category-btn" onclick="setCategory('knock-knock')">Knock Knock 🚪</button>
+            <button class="category-btn" onclick="setCategory('juan')">Juan Jokes 👨</button>
+            <button class="category-btn" onclick="setCategory('school')">School 📚</button>
+            <button class="category-btn" onclick="setCategory('wordplay')">Wordplay 🎪</button>
+            <button class="category-btn" onclick="setCategory('tagalog')">Tagalog 🇵🇭</button>
+        </div>
+
+        <div class="joke-card">
+            <div class="category-label" id="categoryLabel">All Jokes</div>
+            <p class="joke-text" id="jokeText">Click the button para sa joke!</p>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-next" onclick="getJoke()">Bago Naman! 🎲</button>
+        </div>
+
+        <div class="joke-counter">
+            <p>Jokes: <span id="counter">0</span></p>
+        </div>
+    </div>
+
+    <script>
+        const jokes = {
+            'knock-knock': [
+                "Knock knock! Who's there? Juan! Juan who? Juan-derful day diba?",
+                "Knock knock! Who's there? Isabel! Isabel who? Isabel working? Kasi gusto ko ng tumugtog!",
+                "Knock knock! Who's there? Alma! Alma who? Alma-ke up na kasi late na!",
+                "Knock knock! Who's there? Ice cream! Ice cream who? Ice cream kasi may ipis!",
+                "Knock knock! Who's there? Hawaii! Hawaii who? I'm fine, Hawaii you?",
+                "Knock knock! Who's there? Justin! Justin who? Justin time para sa joke!",
+                "Knock knock! Who's there? Luke! Luke who? Luke sa salamin, ang gwapo mo!",
+                "Knock knock! Who's there? Dishes! Dishes who? Dishes a nice joke, diba?",
+                "Knock knock! Who's there? Boo! Boo who? Wag kang umiyak, joke lang!",
+                "Knock knock! Who's there? Orange! Orange who? Orange you glad na may joke ka na!",
+                "Knock knock! Who's there? Tank! Tank who? You're welcome!",
+                "Knock knock! Who's there? Lettuce! Lettuce who? Lettuce in, malamig dito!",
+                "Knock knock! Who's there? Atch! Atch who? Bless you!",
+                "Knock knock! Who's there? Nobel! Nobel who? No bell, kaya knock knock!",
+                "Knock knock! Who's there? Cargo! Cargo who? Car go beep beep!",
+                "Knock knock! Who's there? Robin! Robin who? Robin you, abot wallet!",
+                "Knock knock! Who's there? Annie! Annie who? Annie body home?",
+                "Knock knock! Who's there? Dozen! Dozen who? Dozen anybody want to let me in?",
+                "Knock knock! Who's there? Wendy! Wendy who? Wendy bell works, I won't have to knock!",
+                "Knock knock! Who's there? Alpaca! Alpaca who? Alpaca the trunk, you pack-a the suitcase!",
+                "Knock knock! Who's there? Cash! Cash who? No thanks, I prefer peanuts!",
+                "Knock knock! Who's there? Nana! Nana who? Nana your business!",
+                "Knock knock! Who's there? Wire! Wire who? Wire you asking, just open the door!",
+                "Knock knock! Who's there? Canoe! Canoe who? Canoe help me with my homework?",
+                "Knock knock! Who's there? Butter! Butter who? Butter let me in, it's cold outside!",
+                "Knock knock! Who's there? Avenue! Avenue who? Avenue heard this joke before?",
+                "Knock knock! Who's there? Tennis! Tennis who? Tennis five plus five!",
+                "Knock knock! Who's there? Olive! Olive who? Olive you and I miss you!",
+                "Knock knock! Who's there? Snow! Snow who? Snow use, I forgot my name again!",
+                "Knock knock! Who's there? Amos! Amos who? A mosquito bit me!",
+                "Knock knock! Who's there? Anna! Anna who? Anna-other mosquito!",
+                "Knock knock! Who's there? Mikey! Mikey who? Mikey doesn't fit in the keyhole!",
+                "Knock knock! Who's there? Cow says! Cow says who? No silly, cow says MOO!",
+                "Knock knock! Who's there? Interrupting cow! Interrupting cow w-- MOOO!",
+                "Knock knock! Who's there? Ya! Ya who? Wow, excited much?",
+                "Knock knock! Who's there? Radio! Radio who? Radio not, here I come!",
+                "Knock knock! Who's there? Beets! Beets who? Beets me, I forgot!",
+                "Knock knock! Who's there? Figs! Figs who? Figs the doorbell, it's broken!",
+                "Knock knock! Who's there? Harry! Harry who? Harry up and open the door!",
+                "Knock knock! Who's there? Alex! Alex who? Alex-plain when you let me in!",
+                "Knock knock! Who's there? Police! Police who? Police let me in, it's freezing!",
+                "Knock knock! Who's there? Cook! Cook who? Hey, who are you calling crazy?",
+                "Knock knock! Who's there? Howard! Howard who? Howard you like to let me in?",
+                "Knock knock! Who's there? Doughnut! Doughnut who? Doughnut ask, just open up!"
+            ],
+            'juan': [
+                "Teacher: Sino ang unang Pilipino? Juan: Edi si Filipino 1!",
+                "Teacher: Juan, magbigay ng pangungusap gamit ang 'BEEHIVE'. Juan: 'Teacher, beehive yourself!'",
+                "Teacher: Juan, ano ang 7+3? Juan: 10 po! Teacher: Correct! Paano mo nalaman? Juan: Kinalkula ko po... 7-3!",
+                "Teacher: Juan, bakit laging tulog ka sa klase? Juan: Para po matapos agad yung araw!",
+                "Teacher: Juan, ano ang tawag sa taong hindi marunong lumangoy? Juan: JUAN DIRECTION po!",
+                "Teacher: Juan, spell BANANA. Juan: B-A-N-A-N-A. Teacher: Mali! Juan: Eh ilang 'NA' po ba?",
+                "Teacher: Magbigay ng halimbawa ng renewable energy. Juan: Uulitin ko po ba?",
+                "Teacher: Juan, ano ang opposite ng left? Juan: Right po! Teacher: Correct! Juan: Left po!",
+                "Teacher: Juan, bakit ka absent kahapon? Juan: Kasi po wala ako!",
+                "Teacher: Juan, where is your homework? Juan: At home po, kaya nga homework eh!",
+                "Juan: Teacher, pwede po bang tanong? Teacher: Sure! Juan: Bakit po tayo nag-aaral ng history kung past naman na yun?",
+                "Teacher: Juan, ano ang formula ng water? Juan: H-I-J-K-L-M-N-O po! Teacher: Ano yun? Juan: H to O po!",
+                "Teacher: Juan, give me a sentence using the word 'SEAFOOD'. Juan: 'I see food, I eat!'",
+                "Teacher: Juan, anong ibig sabihin ng extinct? Juan: Yung amoy ng ex ko po!",
+                "Teacher: Juan, if you have 5 apples and you take away 3, what do you have? Juan: Enemies po, kasi kinuha ko apples nila!",
+                "Teacher: Juan, ano ang tawag sa baby ng cow? Juan: Baby cow po!",
+                "Teacher: Juan, use 'insurance' in a sentence. Juan: I was in-surance with my answer!",
+                "Teacher: Juan, bakit laging late ang assignment mo? Juan: Kasi po, fashionably late ang motto ko!",
+                "Teacher: Juan, what's your excuse this time? Juan: Reality called po, kaya absent ako!",
+                "Teacher: Juan, bakit ka naman late? Student: Kasi po nag-snooze ako ng alarm ko. Teacher: Ilang beses? Student: Yes po!",
+                "Teacher: Juan, what is the past tense of 'think'? Juan: Thunk po!",
+                "Teacher: Juan, magbigay ng example ng 'unfortunately'. Juan: Unfortunately, hindi ko po alam!",
+                "Teacher: Juan, bakit walang homework mo? Juan: Kinain po ng aso ko! Teacher: Wala ka namang aso! Juan: Exactly po!",
+                "Teacher: Juan, use 'Facebook' in a sentence. Juan: Teacher, face-book ko po yung notes!",
+                "Teacher: Juan, what's the longest word? Juan: SMILES po, kasi may MILE sa gitna!",
+                "Teacher: Juan, how do you spell 'wrong'? Juan: R-O-N-G. Teacher: That's wrong! Juan: That's what you asked for po!",
+                "Teacher: Juan, ano ang tawag sa group ng unicorns? Juan: IMAGINARY po!",
+                "Teacher: Juan, give me an antonym of 'sad'. Juan: Happy po! Teacher: Now use both in a sentence. Juan: I'm sad I can't be happy!",
+                "Teacher: Juan, bakit letter 'B' ang sagot mo sa lahat? Juan: At least consistent po ako!",
+                "Teacher: Juan, what's the chemical formula for salt? Juan: S-A-L-T po!",
+                "Teacher: Juan, magbigay ng example ng 'irony'. Juan: Yung teacher po na nagtuturo ng punctuality pero laging late!",
+                "Teacher: Juan, ano ang capital ng France? Juan: F po!",
+                "Teacher: Juan, define 'procrastination'. Juan: I'll tell you later po!",
+                "Teacher: Juan, bakit blank ang test paper mo? Juan: Para po ma-appreciate niyo yung effort ko na pumunta!",
+                "Teacher: Juan, ano ang meaning ng 'minimum'? Juan: Yung maliit na nanay po!",
+                "Teacher: Juan, if I gave you 2 cats and then 2 more cats, how many would you have? Juan: 5 po! Teacher: No, 4! Juan: But I already have 1 cat at home po!",
+                "Teacher: Juan, why do we need the sun? Juan: Para po may liwanag! Teacher: Good! And the moon? Juan: Para po may katapat ang sun!",
+                "Teacher: Juan, ano ang ibig sabihin ng 'coincidence'? Juan: Yung sabay po silang birthday ng tatay at nanay ko!",
+                "Teacher: Juan, magbigay ng example ng recycling. Juan: Yung luma kong excuse po, ginagamit ko ulit!",
+                "Teacher: Juan, what do you call a bear with no teeth? Juan: A gummy bear po!",
+                "Teacher: Juan, bakit ka nakatingin sa langit? Juan: Hinihintay ko po yung answers!",
+                "Teacher: Juan, ano ang 1+1? Juan: 11 po kung walang space!",
+                "Teacher: Juan, give me a synonym for 'beautiful'. Juan: Eh di po 'maganda'!",
+                "Teacher: Juan, what comes once in a minute, twice in a moment, but never in a thousand years? Juan: Letter M po!",
+                "Teacher: Juan, if you had 10 pesos and asked your mom for 50 pesos, how much would you have? Juan: 10 pesos pa rin po, kasi hindi bibigyan ni mama!",
+                "Teacher: Juan, use 'defeat', 'deduct', and 'defense' in one sentence. Juan: Defeat of deduct went over defense po!",
+                "Teacher: Juan, what animal has 3 letters and starts with C? Juan: CAT po! Teacher: Good! Now what animal has 4 letters and starts with C? Juan: CRAB po! Teacher: Excellent! Now 5 letters? Juan: C-A-T-S po!",
+                "Teacher: Juan, why are you doing your multiplication on the floor? Juan: Sabi niyo po kasi don't use tables!",
+                "Teacher: Juan, can you see God? Juan: Hindi po. Teacher: Can you touch God? Juan: Hindi po. Teacher: Then what does that tell you? Juan: God is like my grades po - invisible and untouchable!",
+                "Teacher: Juan, name 5 things that contain milk. Juan: Butter, cheese, ice cream, and 2 cows po!",
+                "Teacher: Juan, what's the difference between ignorance and apathy? Juan: I don't know and I don't care po!"
+            ],
+            'school': [
+                "Teacher: Bakit ka absent? Student: Kasi po wala ako!",
+                "Teacher: Sino ang mga bayani ng Pilipinas? Student: Mga parents po na nagpapaaral sa amin!",
+                "Student 1: Anong favorite subject mo? Student 2: Recess!",
+                "Teacher: Anong shape ang mundo? Student: Bad shape po!",
+                "Teacher: Ano ang pinakamabilis na hayop? Student: Yung chicken po sa cafeteria, laging sold out!",
+                "Student: Teacher, bakit po circle ang grade ko? Teacher: Kasi walang end ang pagkakamali mo!",
+                "Teacher: What comes after 69? Student: 70 po! Teacher: Correct! Student: Mouthwash po!",
+                "Teacher: Spell CREATE. Student: C-R-E-A-T-E. Teacher: What does it mean? Student: Eh di po gumawa!",
+                "Student: Teacher, ano pong regalo niyo sa akin? Teacher: Passing grade! Student: Wow, MAGIC!",
+                "Teacher: Early bird catches the worm! Student: But teacher, yung late bird hindi naabutan ng exam!",
+                "Student: Teacher, pwede po bang CR? Teacher: Sige, pero balik ka agad. Student: [After 30 mins] Teacher: Saan ka galing? Student: Sa CR po!",
+                "Teacher: Anong tawag sa 12 midnight? Student: LUNCH TIME po! Teacher: Bakit? Student: Kasi middle of the night po!",
+                "Teacher: Give me an example of coincidence. Student: Yung parents ko po, same sila ng birthday... both born on the same day!",
+                "Student: Teacher, bakit po 'STUDY' ang tawag? Teacher: Bakit? Student: Kasi STUDENTS Trying to Understand Different Years!",
+                "Teacher: Saan galing ang libro mo? Student: Sa library po! Teacher: So bakit wala kang libro? Student: Naiwan ko po sa library!",
+                "Teacher: Magbigay ng example ng tragedy. Student: Yung exam po na may 100 items pero 30 minutes lang!",
+                "Student: Ma'am, may karayom po kayo? Teacher: Wala. Bakit? Student: Kasi po butas na grades ko!",
+                "Teacher: Bakit ka naman late? Student: Kasi po nag-snooze ako ng alarm ko. Teacher: Ilang beses? Student: Yes po!",
+                "Teacher: Use HARASSMENT in a sentence. Student: Her ass meant nothing to me po!",
+                "Student: Ma'am, ano po ang difference ng Grade 1 at Grade 7? Teacher: Ano? Student: Yung isa po letters, yung isa numbers!",
+                "Teacher: Bakit pula ang dugo? Student: Kasi po nahihiya!",
+                "Teacher: Ano ang pinakamahirap na subject? Student: Yung subject po na ikaw ang teacher!",
+                "Student: Teacher, pwede po bang umuwi na? Teacher: Bakit? Student: Wala na po akong maintindihan!",
+                "Teacher: Give me 3 consecutive numbers. Student: 1, 2, 3! Teacher: Good! Now give me 3 more. Student: 4, 5, 6!",
+                "Teacher: Ano ang tawag sa 5 vowels? Student: AEIOU po! Teacher: Very good! Student: Salamat PO!",
+                "Student: Teacher, may dala ka pong pencil? Teacher: Oo, bakit? Student: Para po may erasures din yung future ko!",
+                "Teacher: What's your greatest achievement? Student: Passing your subject po... hopefully!",
+                "Student: Ma'am, bakit po circle yung mundo? Teacher: Kasi sphere siya. Student: Ah, kaya pala walang edge!",
+                "Teacher: Use 'delight' in a sentence. Student: De light po sa classroom is broken!",
+                "Teacher: Ano ang tawag sa baby ng horse? Student: Horse-pital baby po!",
+                "Student: Teacher, what's your WiFi password? Teacher: Study more! Student: All caps po ba?",
+                "Teacher: Saan nanggaling ang tao? Student: Sa nanay niya po!",
+                "Teacher: Spell 'MISSISSIPPI'. Student: The river or the state po?",
+                "Student: Ma'am, bakit po may 'D' sa refrigerator? Teacher: Wala namang D! Student: Eh bakit po FRIGID-AIR?",
+                "Teacher: Ano ang 10% ng 100? Student: 10 po! Teacher: Good! Ano ang 20%? Student: Hindi ko na po alam ang iba!",
+                "Student: Teacher, may homework po ba? Teacher: Yes! Student: Wala pong nakalagay sa board! Teacher: That's your homework - find out what it is!",
+                "Teacher: Bakit pula ang itlog ng Angry Birds? Student: Kasi galit po!",
+                "Student: Ma'am, pwede pong ulit yung tanong? Teacher: What is the capital of the Philippines? Student: Ay, alam ko na po yan! ... Wala na pong alala!",
+                "Teacher: Give me an example of misfortune. Student: Yung nagbukas ka po ng chips at lahat hangin!",
+                "Student: Teacher, totoo po ba na ang tawag sa group ng ravens ay 'murder'? Teacher: Yes! Student: So serial killers po sila?",
+                "Teacher: What's the fastest thing? Student: Blinking po! Teacher: Wrong, it's light! Student: Pero po di mo makikita yung blink!",
+                "Student: Ma'am, ano pong tawag sa baby ng butterfly? Teacher: Caterpillar. Student: Eh yung baby ng caterpillar? Teacher: Still an egg. Student: So yung butterfly po talaga ang baby?",
+                "Teacher: If you have 3 apples and take away 2, what do you have? Student: 2 apples po! Teacher: No, you have 3 apples but took away 2! Student: Ah kaya pala ang liit ng grades ko!",
+                "Student: Teacher, pwede po bang mag-comfort room? Teacher: Sige but be quick! [30 mins later] Student: Sorry po ma'am, ang comfortable kasi!",
+                "Teacher: Ano ang sum ng 8 at 5? Student: 13 po! Teacher: Very good! Paano mo nalaman? Student: Calculator po!",
+                "Student: Ma'am, bakit po important ang Math? Teacher: Para sa future mo! Student: But ma'am, di naman po ako calculator!",
+                "Teacher: Name something with wheels. Student: Car po! Teacher: Good! Name another. Student: Another car po!",
+                "Student: Teacher, may nagsabi po sa akin na ang 'gullible' daw is written on the ceiling! Teacher: No it's not! Student: Made you look po!"
+            ],
+            'wordplay': [
+                "Anong tawag sa mayamang kalabaw? CARA-RICH!",
+                "Anong sabi ng papel sa lapis? Wag mo akong i-drawing conclusions!",
+                "Anong tawag sa sirang electric fan? Plastic fan na!",
+                "Anong favorite subject ng kalabaw? MOO-sic!",
+                "Anong tawag sa takot na manok? CHICK-en out!",
+                "Anong tawag sa nakasakay sa bubong? ROOF-less!",
+                "Anong favorite food ng zombie? Fingers food!",
+                "Anong tawag sa mabahong ibon? AMOY-ting!",
+                "Anong sabi ng tsokolate sa kape? We're meant to be brew-thers!",
+                "Anong tawag sa maliit na away? Dis-CUSSION!",
+                "Anong tawag sa pagong na nag-aaral? SLOW learner!",
+                "Anong favorite movie ng karpintero? SAW!",
+                "Anong tawag sa masamang calculator? MINUSKULIN!",
+                "Anong sport ng mga isda? BASKET-BALL (basketbol)!",
+                "Anong tawag sa bahay ng ants? APART-MENT!",
+                "Anong tawag sa bakla na nag-taxi? CAB-ARELLA!",
+                "Anong tawag sa sobrang lungkot na pusa? MELAN-COLY!",
+                "Anong favorite subject ng mga butiki? WALL-gebra!",
+                "Anong tawag sa mayaman na ibon? KAKAIBA (kaka-IBA)!",
+                "Anong tawag sa malamig na aso? CHILLY dog!",
+                "Anong sabi ng bibig sa ilong? Something smells fishy between us!",
+                "Anong tawag sa dragon na mahiyain? DRAG-gon!",
+                "Anong favorite song ng elevator? UPTOWN FUNK!",
+                "Anong tawag sa pirata na nag-gym? CAPTAIN MUSCLES!",
+                "Anong sinabi ng gulay sa laman? Lettuce meat!",
+                "Anong tawag sa nerd na lamok? BUGS Bunny!",
+                "Anong favorite subject ng manok? EGGS-am!",
+                "Anong tawag sa mayabang na saging? TOP BANANA!",
+                "Anong tawag sa takot na USB? FLASH-back!",
+                "Anong sabi ng mata sa salamin? I've got my EYE on you!",
+                "Anong tawag sa artistic na ibon? DRAWN (drawn/adorn)!",
+                "Anong favorite game ng mga daga? MOUSE trap!",
+                "Anong tawag sa matapang na pusa? PURR-sistent!",
+                "Anong favorite sport ng mga pusa? MEOW-Thai!",
+                "Anong tawag sa takot na bampira? Fang-xious!",
+                "Anong favorite drink ng mga fish? WATER you waiting for?",
+                "Anong tawag sa mabait na ahas? Hiss-terical!",
+                "Anong job ng mga ibon? TWEET-er!",
+                "Anong tawag sa mayaman na dinosaur? TYRANNO-SAURUS RICH!",
+                "Anong sabi ng lupa sa buwan? You're out of this world!",
+                "Anong tawag sa artistic na hayop? DRAW-phin!",
+                "Anong favorite subject ng mga aso? PAW-litics!",
+                "Anong tawag sa masayang calculator? COUNT on me!",
+                "Anong sabi ng kamay sa paa? I'm HEAD and shoulders above you!",
+                "Anong tawag sa romantic na keyboard? TYPE of my life!",
+                "Anong favorite food ng mga robot? COMPUTER chips!",
+                "Anong tawag sa mayabang na araw? SOLAR flare!",
+                "Anong sabi ng electric fan sa aircon? You're so COOL!",
+                "Anong tawag sa matalinong bata? BRIGHT spark!",
+                "Anong favorite game ng mga multo? HIDE and SHRIEK!",
+                "Anong tawag sa athletic na prutas? BANANA split!",
+                "Anong sabi ng tinapay sa palaman? We're the perfect SPREAD!",
+                "Anong tawag sa dramatic na plato? DISH-aster!",
+                "Anong favorite movie ng mga bees? The STING!",
+                "Anong tawag sa lazy na bato? ROCK bottom!",
+                "Anong sabi ng eraser sa papel? Let me clear things up!",
+                "Anong tawag sa funny na ulap? CLOUD nine!",
+                "Anong tawag sa pizza na may PhD? Deep DISH-ertation!",
+                "Anong sabi ng toothbrush sa toothpaste? You complete me!",
+                "Anong tawag sa sarcastic na tela? CLOTHesline!",
+                "Anong favorite song ng vegetables? LETTUCE entertain you!",
+                "Anong tawag sa rich na insect? WEALTH-y bug!",
+                "Anong sabi ng shoulder sa elbow? You're so ARMS-ome!",
+                "Anong tawag sa philosophical na hayop? DEEP-throated frog!",
+                "Anong favorite subject ng skeleton? BONE-us Math!",
+                "Anong tawag sa clumsy na ninja? Visible!",
+                "Anong sabi ng wallet sa coins? Change is coming!",
+                "Anong tawag sa detective na prutas? SHERLOCK Prunes!",
+                "Anong favorite hobby ng clouds? Sky-diving!",
+                "Anong tawag sa educated na bakla? College QUEEN!",
+                "Anong sabi ng mountain sa hill? You're under-WHELM-ing!",
+                "Anong tawag sa vampire na healthy? COUNT Calories!",
+                "Anong favorite subject ng ghost? BOO-logy!",
+                "Anong tawag sa athletic na scientist? LAB runner!",
+                "Anong sabi ng green sa yellow? You're so MELLOW!",
+                "Anong tawag sa mayabang na thunder? LOUD mouth!",
+                "Anong favorite sport ng bread? BASKET-bake!",
+                "Anong tawag sa shy na firework? Spark-ling personality!",
+                "Anong sabi ng pen sa paper? Let's make HISTORY!",
+                "Anong tawag sa musical na prutas? JAMMIN' berry!",
+                "Anong favorite movie ng vegetables? LORD of the STRINGS!",
+                "Anong tawag sa fancy na tubig? AQUA-lux!",
+                "Anong sabi ng chair sa table? I've got your BACK!",
+                "Anong tawag sa mysterious na prutas? Berry SUSPICIOUS!",
+                "Anong favorite game ng math? NUMBER-one!",
+                "Anong tawag sa romantic na damit? CLOTHES to my heart!"
+            ],
+            'tagalog': [
+                "Bakit mahilig ang mga Pinoy sa sakay? Kasi love natin yung jeep!",
+                "Bakit palaging late ang Filipino? Kasi Filipino time is the best time!",
+                "Bakit masarap matulog sa jeep? Kasi may dream ride!",
+                "Bakit hindi pwedeng magtago si Rizal? Kasi monumento siya!",
+                "Bakit laging malungkot ang zero? Kasi wala siyang bilang!",
+                "Anong favorite song ng bato? Rock and Roll!",
+                "Bakit ayaw ng sibuyas sumama sa party? Takot kasi siyang umiyak!",
+                "Bakit hindi nakakapaglaro ng basketball ang mga ibon? Kasi laging foul!",
+                "Bakit masaya ang calendar? Kasi marami siyang dates!",
+                "Bakit mahirap magsulat sa tubig? Kasi flowing ang thoughts mo!",
+                "Bakit mabilis tumakbo ang aso? Kasi aso-sobrang bilis!",
+                "Bakit hindi nakakapasok sa bahay ang WiFi? Kasi may password!",
+                "Bakit ayaw ng daliri mag-away? Kasi magkakapatid sila!",
+                "Bakit palaging stressed ang keyboard? Kasi ang daming pressure!",
+                "Bakit laging solo ang pinggan? Kasi wala siyang ka-plato!",
+                "Bakit malungkot ang cellphone? Kasi may low battery na buhay niya!",
+                "Bakit hindi makatulog ang bubong? Kasi may ceiling sa buhay niya!",
+                "Bakit masaya ang printer? Kasi marami siyang kopya!",
+                "Anong sabi ng suka sa asukal? Sama-sama tayo, sweet and sour!",
+                "Bakit laging pagod ang Math book? Kasi puro problems!",
+                "Bakit hindi sumasagot ang cellphone? Kasi silent mode ang buhay!",
+                "Bakit malungkot ang WiFi? Kasi walang connection sa buhay!",
+                "Anong sabi ng kape sa tubig? Hot tayo together!",
+                "Bakit masarap maging eraser? Kasi nakakapagpahinga ng mali!",
+                "Bakit laging busy ang manok? Kasi may eggs-tra work!",
+                "Bakit hindi sumisigaw ang libreng tao? Kasi tahimik ang kalayaan!",
+                "Bakit ayaw sumama ng bato sa beach? Kasi ayaw niyang ma-sandal!",
+                "Bakit malungkot ang electric fan? Kasi paikot-ikot lang buhay niya!",
+                "Bakit masaya ang sapatos? Kasi marami siyang lakad sa buhay!",
+                "Bakit mahilig matulog ang ulap? Kasi gusto niyang mag-dream high!",
+                "Bakit hindi kumakain ang bangkay? Kasi busog na sa buhay!",
+                "Bakit malungkot ang tren? Kasi laging naka-one track mind!",
+                "Bakit masaya ang kawali? Kasi hot ang buhay!",
+                "Bakit laging galit ang kandila? Kasi laging may short temper!",
+                "Bakit hindi marunong magsalita ang puno? Kasi tree-tment ng silent!",
+                "Bakit mahirap maging hangin? Kasi invisible ka sa mundo!",
+                "Bakit laging pagod ang sasakyan? Kasi laging may karga sa buhay!",
+                "Bakit malungkot ang lapis? Kasi ang daming erasures sa buhay!",
+                "Bakit hindi nag-iisa ang fork? Kasi may spoon sa buhay!",
+                "Bakit masaya ang radyo? Kasi laging may tugtog sa buhay!",
+                "Bakit laging chill ang ice cream? Kasi cool lang ang buhay!",
+                "Bakit hindi sumasayaw ang mga puno? Kasi tree-bo ang pakiramdam!",
+                "Bakit malungkot ang alarm clock? Kasi laging may wake-up call sa buhay!",
+                "Bakit masaya ang basketball? Kasi laging may goal sa buhay!",
+                "Bakit ayaw maglakad ng jeep? Kasi gusto niyang mag-ride!",
+                "Bakit laging positive ang calculator? Kasi laging may solution!",
+                "Bakit malungkot ang bato sa dagat? Kasi feeling niya wala siyang solid foundation!",
+                "Bakit masaya ang ulan? Kasi laging may shower of blessings!",
+                "Bakit hindi natatakot ang bumbilya? Kasi bright ang future!",
+                "Bakit laging thankful ang spoon? Kasi laging may stirring moments!",
+                "Bakit malungkot ang eraser? Kasi puro mistakes ang nakikita!",
+                "Bakit masaya ang libro? Kasi maraming chapters sa buhay!",
+                "Bakit laging humble ang lupa? Kasi grounded ang personality!",
+                "Bakit hindi sumusuko ang tsinelas? Kasi may sole pa!",
+                "Bakit masaya ang gulong? Kasi laging may direction!",
+                "Bakit malungkot ang ilaw? Kasi burn-out na!",
+                "Bakit masaya ang bangka? Kasi laging may paddle sa buhay!",
+                "Bakit hindi bitter ang asin? Kasi salty lang, hindi toxic!",
+                "Bakit masaya ang cellphone? Kasi laging connected!",
+                "Bakit laging motivated ang hagdan? Kasi laging pataas ang buhay!",
+                "Bakit hindi plastic ang bato? Kasi real siya!",
+                "Bakit masaya ang buwan? Kasi night shift pero okay pa rin!",
+                "Bakit malungkot ang notebook? Kasi puro blank pages ang future!",
+                "Bakit masaya ang gitara? Kasi laging in tune!",
+                "Bakit hindi boring ang bubble? Kasi laging may pop culture!",
+                "Bakit masaya ang bus? Kasi laging may passenger sa journey!",
+                "Bakit malungkot ang wallet? Kasi laging empty!",
+                "Bakit masaya ang plantsa? Kasi smooth ang buhay!",
+                "Bakit laging inspired ang camera? Kasi laging may focus!",
+                "Bakit hindi suplado ang araw? Kasi shine lang ng shine!",
+                "Bakit masaya ang traffic light? Kasi colorful ang buhay!",
+                "Bakit malungkot ang ATM? Kasi puro withdrawal ang nararanasan!",
+                "Bakit hindi sumusuko ang dilim? Kasi may liwanag pa sa dulo!",
+                "Bakit masaya ang paintbrush? Kasi laging may stroke of genius!",
+                "Bakit laging chill ang ref? Kasi cool na cool!",
+                "Bakit malungkot ang password? Kasi laging forgotten!",
+                "Bakit masaya ang balloon? Kasi lagi siyang high!",
+                "Bakit hindi boring ang history? Kasi puno ng dating!",
+                "Bakit masaya ang dice? Kasi laging may roll sa buhay!",
+                "Bakit malungkot ang battery? Kasi laging drained!",
+                "Bakit masaya ang microphone? Kasi laging may voice!",
+                "Bakit hindi stressed ang cloud? Kasi laging floating!",
+                "Bakit masaya ang elevator? Kasi ups and downs lang yan!",
+                "Bakit malungkot ang USB? Kasi laging wrong side ang una!",
+                "Bakit masaya ang newspaper? Kasi laging may headline!",
+                "Bakit hindi sad ang pillow? Kasi laging may dreams!",
+                "Bakit masaya ang scissors? Kasi laging may cutting edge!",
+                "Bakit malungkot ang bridge? Kasi laging may gap sa buhay!",
+                "Bakit masaya ang kite? Kasi laging soaring high!",
+                "Bakit hindi boring ang dice? Kasi unpredictable!",
+                "Bakit masaya ang rainbow? Kasi after the rain lang yan!",
+                "Bakit malungkot ang mirror? Kasi puro reflection ng problema!",
+                "Bakit masaya ang candle? Kasi laging may spark!",
+                "Bakit hindi tamad ang grasa? Kasi laging may lubricant sa buhay!",
+                "Bakit masaya ang coin? Kasi may two sides siya sa lahat!",
+                "Bakit malungkot ang shadow? Kasi laging sumusunod lang!",
+                "Bakit masaya ang wheel? Kasi laging may turnover!",
+                "Bakit hindi negative ang positive? Kasi mindset lang yan!",
+                "Bakit masaya ang stamp? Kasi laging may delivery sa buhay!",
+                "Bakit malungkot ang anchor? Kasi laging stuck sa past!",
+                "Bakit masaya ang compass? Kasi laging may direction!",
+                "Bakit hindi lost ang map? Kasi alam niya ang path!",
+                "Bakit masaya ang soap? Kasi laging fresh start!",
+                "Bakit malungkot ang fossil? Kasi stuck sa history!",
+                "Bakit masaya ang fireworks? Kasi alam niya may explosion of joy!",
+                "Bakit hindi dull ang blade? Kasi laging sharp ang mind!",
+                "Bakit masaya ang puzzle? Kasi alam niyang may bigger picture!",
+                "Bakit malungkot ang rust? Kasi feeling niya past prime na!",
+                "Bakit masaya ang magnet? Kasi attractive ang personality!"
+            ]
+        };
+
+        let currentCategory = 'all';
+        let counter = 0;
+        let usedJokes = {};
+
+        function getAllJokes() {
+            if (currentCategory === 'all') {
+                let allJokes = [];
+                for (let category in jokes) {
+                    allJokes = allJokes.concat(jokes[category]);
+                }
+                return allJokes;
+            }
+            return jokes[currentCategory];
+        }
+
+        function setCategory(category) {
+            currentCategory = category;
+            usedJokes[category] = [];
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const labels = {
+                'all': 'All Jokes',
+                'knock-knock': 'Knock Knock',
+                'juan': 'Juan Jokes',
+                'school': 'School Jokes',
+                'wordplay': 'Wordplay',
+                'tagalog': 'Tagalog Jokes'
+            };
+            
+            document.getElementById('categoryLabel').textContent = labels[category];
+            getJoke();
+        }
+
+        function getJoke() {
+            const currentJokes = getAllJokes();
+            
+            if (!usedJokes[currentCategory]) {
+                usedJokes[currentCategory] = [];
+            }
+            
+            if (usedJokes[currentCategory].length === currentJokes.length) {
+                usedJokes[currentCategory] = [];
+            }
+
+            let availableJokes = currentJokes.filter((joke, index) => 
+                !usedJokes[currentCategory].includes(index)
+            );
+            
+            let randomIndex = Math.floor(Math.random() * availableJokes.length);
+            let selectedJoke = availableJokes[randomIndex];
+            let originalIndex = currentJokes.indexOf(selectedJoke);
+            
+            usedJokes[currentCategory].push(originalIndex);
+            
+            const jokeText = document.getElementById('jokeText');
+            jokeText.style.opacity = '0';
+            
+            setTimeout(() => {
+                jokeText.textContent = selectedJoke;
+                jokeText.style.transition = 'opacity 0.5s ease';
+                jokeText.style.opacity = '1';
+                counter++;
+                document.getElementById('counter').textContent = counter;
+            }, 200);
+        }
+
+        getJoke();
+    </script>
+</body>
+</html>
